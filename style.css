@@ -4,6 +4,7 @@
 
 /* ===== VARIABLES ===== */
 :root {
+    color-scheme: dark;
     --accent: #ff2d75;
     --accent-glow: rgba(255, 45, 117, 0.45);
     --accent2: #bc13fe;
@@ -520,8 +521,7 @@ html[dir="rtl"] .cv-popup-close { margin-left: 0; margin-right: 4px; }
 
 /* ===== FOOTER ===== */
 .footer-section {
-    background: rgba(255, 255, 255, 0.015);
-    backdrop-filter: blur(10px);
+    background: #0a0a10;
     border-top: 1px solid var(--border);
     padding: 65px 0 22px;
     margin-top: 90px;
@@ -536,17 +536,20 @@ html[dir="rtl"] .cv-popup-close { margin-left: 0; margin-right: 4px; }
 }
 .footer-links, .footer-contact-list { list-style: none; padding: 0; }
 .footer-links li, .footer-contact-list li { margin-bottom: 9px; font-size: 0.95rem; }
-.footer-links a,
+.footer-links a:link,
 .footer-links a:visited {
     color: #ff2d75;
-    -webkit-text-fill-color: currentColor;
     text-decoration: none;
+}
+.footer-link-label {
+    color: #ff2d75;
+    -webkit-text-fill-color: #ff2d75;
     font-weight: 500;
 }
-.footer-links a:hover {
+.footer-links a:hover { padding-left: 5px; }
+.footer-links a:hover .footer-link-label {
     color: #ffffff;
-    -webkit-text-fill-color: currentColor;
-    padding-left: 5px;
+    -webkit-text-fill-color: #ffffff;
 }
 .footer-contact-list i { width: 20px; color: var(--accent); margin-right: 6px; }
 .footer-contact-list a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
