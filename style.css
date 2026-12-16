@@ -537,7 +537,8 @@ html[dir="rtl"] .cv-popup-close { margin-left: 0; margin-right: 4px; }
 .footer-links, .footer-contact-list { list-style: none; padding: 0; }
 .footer-links li, .footer-contact-list li { margin-bottom: 9px; font-size: 0.88rem; }
 .footer-links a {
-    color: var(--text-muted);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
     text-decoration: none;
     transition: 0.3s;
     display: inline-flex; align-items: center; gap: 6px;
