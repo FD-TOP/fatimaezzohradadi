@@ -535,15 +535,28 @@ html[dir="rtl"] .cv-popup-close { margin-left: 0; margin-right: 4px; }
     letter-spacing: 2px;
 }
 .footer-links, .footer-contact-list { list-style: none; padding: 0; }
-.footer-links li, .footer-contact-list li { margin-bottom: 9px; font-size: 0.88rem; }
+.footer-links li, .footer-contact-list li { margin-bottom: 9px; font-size: 0.95rem; }
+.footer-links li,
 .footer-links a {
-    color: #fff;
-    -webkit-text-fill-color: #fff;
-    text-decoration: none;
-    transition: 0.3s;
-    display: inline-flex; align-items: center; gap: 6px;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    opacity: 1 !important;
 }
-.footer-links a:hover { color: var(--accent); padding-left: 5px; }
+.footer-links a {
+    text-decoration: none;
+    transition: color 0.3s, padding 0.3s;
+    display: inline-block;
+    font-weight: 500;
+    text-shadow: 0 0 0 #ffffff;
+}
+.footer-links a:hover {
+    color: #ff2d75 !important;
+    -webkit-text-fill-color: #ff2d75 !important;
+    padding-left: 5px;
+}
 .footer-contact-list i { width: 20px; color: var(--accent); margin-right: 6px; }
 .footer-contact-list a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
 .footer-contact-list a:hover { color: var(--accent); }
