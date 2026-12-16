@@ -536,25 +536,16 @@ html[dir="rtl"] .cv-popup-close { margin-left: 0; margin-right: 4px; }
 }
 .footer-links, .footer-contact-list { list-style: none; padding: 0; }
 .footer-links li, .footer-contact-list li { margin-bottom: 9px; font-size: 0.95rem; }
-.footer-links li,
-.footer-links a {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    opacity: 1 !important;
-}
-.footer-links a {
+.footer-links a,
+.footer-links a:visited {
+    color: #ff2d75;
+    -webkit-text-fill-color: currentColor;
     text-decoration: none;
-    transition: color 0.3s, padding 0.3s;
-    display: inline-block;
     font-weight: 500;
-    text-shadow: 0 0 0 #ffffff;
 }
 .footer-links a:hover {
-    color: #ff2d75 !important;
-    -webkit-text-fill-color: #ff2d75 !important;
+    color: #ffffff;
+    -webkit-text-fill-color: currentColor;
     padding-left: 5px;
 }
 .footer-contact-list i { width: 20px; color: var(--accent); margin-right: 6px; }
