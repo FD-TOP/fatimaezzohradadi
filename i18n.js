@@ -62,6 +62,8 @@
         backDelay: 1800
       });
     }
+
+    document.dispatchEvent(new CustomEvent('portfolio:lang', { detail: lang }));
   }
 
   document.addEventListener('DOMContentLoaded', function () {

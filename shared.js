@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // CV Popup — top right
     initCvPopup();
 
-    // AOS
-    if (typeof AOS !== 'undefined') {
+    // AOS only if the motion engine is absent
+    if (typeof AOS !== 'undefined' && !window.__portfolioMotion) {
         AOS.init({ duration: 750, once: true, offset: 55 });
     }
 
@@ -14,19 +14,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToTop = document.getElementById('back-to-top');
     const navbar = document.querySelector('.navbar');
 
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
+    const updateScrollUi = () => {
+        const scrollTop = window.__lenis ? window.__lenis.scroll : window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (progressBar) progressBar.style.width = (scrollTop / docHeight * 100) + '%';
         if (backToTop) backToTop.classList.toggle('visible', scrollTop > 500);
         if (navbar) navbar.classList.toggle('scrolled', scrollTop > 50);
-    });
+    };
+    window.addEventListener('scroll', updateScrollUi, { passive: true });
+    if (window.__lenis) window.__lenis.on('scroll', updateScrollUi);
 
     // Back to top click
     if (backToTop) {
         backToTop.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.portfolioScrollTo) window.portfolioScrollTo(0);
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
