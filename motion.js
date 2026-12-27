@@ -1,7 +1,6 @@
-/* ===== MOTION — scroll fluide + révélations (inspiration Alizyo / LuminaProd) ===== */
+/* ===== MOTION — scroll fluide + révélations (inspiration LuminaProd / Alizyo) ===== */
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
     window.__portfolioMotion = true;
 
     const curtain = document.createElement('div');
@@ -20,11 +19,11 @@
     function startLenis() {
         if (reduceMotion || typeof Lenis === 'undefined') return;
         lenis = new Lenis({
-            lerp: 0.085,
+            lerp: 0.09,
             smoothWheel: true,
-            wheelMultiplier: 0.92,
-            touchMultiplier: 1.05,
-            autoRaf: false
+            wheelMultiplier: 1,
+            touchMultiplier: 1.15,
+            syncTouch: false
         });
         window.__lenis = lenis;
         document.documentElement.classList.add('lenis', 'lenis-smooth');
@@ -55,6 +54,9 @@
     function onScrollFrame() {
         updateWordReveal();
         updateHeroParallax();
+        updateProjectParallax();
+        updateProjectRail();
+        revealVisible();
     }
 
     function playCurtainIn() {
@@ -104,7 +106,7 @@
         if (!el) return;
         const target = el.matches('.hero-title') ? el : (el.querySelector('[data-i18n]') || el);
         if (target.dataset.splitReady === '1') return;
-        if (target.querySelector('br, .text-grad')) {
+        if (target.querySelector('br, .text-grad') || target.classList.contains('text-grad')) {
             target.classList.add('mo-hero-in');
             target.dataset.splitReady = '1';
             return;
@@ -137,6 +139,14 @@
         document.querySelectorAll('.page-hero-title, .section-title, .hero-title').forEach(splitTitle);
     }
 
+    function revealVisible() {
+        const limit = window.innerHeight * 0.92;
+        document.querySelectorAll('.mo-reveal:not(.is-in), .mo-split:not(.is-in), .mo-hero-in:not(.is-in)').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < limit && rect.bottom > 40) el.classList.add('is-in');
+        });
+    }
+
     function observeReveals() {
         const nodes = document.querySelectorAll('.mo-reveal, .mo-split, .mo-hero-in');
         if (reduceMotion) {
@@ -149,8 +159,9 @@
                 entry.target.classList.add('is-in');
                 io.unobserve(entry.target);
             });
-        }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
         nodes.forEach((el) => io.observe(el));
+        revealVisible();
     }
 
     function wrapWords(el) {
@@ -200,8 +211,20 @@
         const hero = document.getElementById('home');
         if (!hero || reduceMotion) return;
         const y = Math.min(window.scrollY, window.innerHeight);
-        hero.style.setProperty('--hero-shift', `${y * 0.28}px`);
-        hero.style.setProperty('--hero-fade', `${Math.max(0.25, 1 - y / (window.innerHeight * 0.9))}`);
+        hero.style.setProperty('--hero-shift', `${y * 0.22}px`);
+        hero.style.setProperty('--hero-fade', `${Math.max(0.35, 1 - y / (window.innerHeight * 1.05))}`);
+    }
+
+    function updateProjectParallax() {
+        if (reduceMotion) return;
+        document.querySelectorAll('.proj-card:not(.hidden) .proj-img').forEach((img) => {
+            const wrap = img.closest('.proj-img-wrap');
+            if (!wrap) return;
+            const rect = wrap.getBoundingClientRect();
+            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            const shift = (progress - 0.5) * 28;
+            img.style.transform = `translateY(${shift}px) scale(1.08)`;
+        });
     }
 
     function initHeroCanvas() {
@@ -245,15 +268,91 @@
         tick();
     }
 
+    function marqueeItems() {
+        if (document.getElementById('home')) {
+            return ['Développement web', 'UX/UI', 'React', 'Figma', 'Sites vitrines', 'Applications', 'JavaScript', 'PHP', 'Design'];
+        }
+        if (document.getElementById('projectGrid')) {
+            return ['SynAppco', 'ALIZYO', 'LuminaProd', 'ThaiJap', 'LA FAKH', 'KapAvenir', 'Portfolio', 'UX/UI'];
+        }
+        return ['Fatima Ezzohra Dadi', 'Développement web', 'UX/UI', 'Alternance SynAppco', 'Master MAALSI', 'Freelance'];
+    }
+
     function initMarquee() {
-        if (document.querySelector('.mo-marquee') || !document.getElementById('home')) return;
-        const items = ['Développement web', 'UX/UI', 'React', 'Figma', 'Sites vitrines', 'Applications', 'JavaScript', 'PHP', 'Design'];
+        if (document.querySelector('.mo-marquee')) return;
+        const items = marqueeItems();
         const track = items.concat(items).map((item) => `<span>${item}</span>`).join('<i></i>');
         const bar = document.createElement('div');
         bar.className = 'mo-marquee';
         bar.setAttribute('aria-hidden', 'true');
         bar.innerHTML = `<div class="mo-marquee-track">${track}</div>`;
-        document.getElementById('home').after(bar);
+        const hero = document.getElementById('home') || document.querySelector('.page-hero');
+        if (hero) hero.after(bar);
+    }
+
+    function initProjectShowcase() {
+        const grid = document.getElementById('projectGrid');
+        if (!grid) return;
+        document.body.classList.add('projets-page');
+        const hero = document.querySelector('.page-hero');
+        if (hero) hero.classList.add('page-hero-cine');
+
+        const cards = [...grid.querySelectorAll('.proj-card')];
+        cards.forEach((card, index) => {
+            card.dataset.index = String(index + 1).padStart(2, '0');
+            if (!card.querySelector('.proj-index')) {
+                const badge = document.createElement('span');
+                badge.className = 'proj-index';
+                badge.textContent = card.dataset.index;
+                card.querySelector('.proj-img-wrap')?.appendChild(badge);
+            }
+        });
+
+        if (!document.querySelector('.proj-rail')) {
+            const rail = document.createElement('nav');
+            rail.className = 'proj-rail';
+            rail.setAttribute('aria-label', 'Projets');
+            rail.innerHTML = cards.map((card) => {
+                const title = card.querySelector('.proj-title')?.textContent?.trim() || 'Projet';
+                return `<button type="button" data-index="${card.dataset.index}"><span>${card.dataset.index}</span>${title}</button>`;
+            }).join('');
+            const layout = document.createElement('div');
+            layout.className = 'proj-layout';
+            grid.before(layout);
+            layout.appendChild(rail);
+            layout.appendChild(grid);
+            rail.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const card = cards.find((item) => item.dataset.index === btn.dataset.index);
+                if (card) scrollToTarget(card);
+            });
+        }
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                requestAnimationFrame(() => {
+                    updateProjectRail();
+                    revealVisible();
+                    if (lenis) lenis.resize();
+                });
+            });
+        });
+        updateProjectRail();
+    }
+
+    function updateProjectRail() {
+        const rail = document.querySelector('.proj-rail');
+        if (!rail) return;
+        const cards = [...document.querySelectorAll('.proj-card:not(.hidden)')];
+        let current = cards[0];
+        cards.forEach((card) => {
+            if (card.getBoundingClientRect().top < window.innerHeight * 0.42) current = card;
+        });
+        rail.querySelectorAll('button').forEach((btn) => {
+            const card = document.querySelector(`.proj-card[data-index="${btn.dataset.index}"]`);
+            btn.hidden = !card || card.classList.contains('hidden');
+            btn.classList.toggle('is-active', current && btn.dataset.index === current.dataset.index);
+        });
     }
 
     function bindAnchors() {
@@ -282,6 +381,22 @@
         });
         prepareWordReveal();
         updateWordReveal();
+        const rail = document.querySelector('.proj-rail');
+        if (rail) {
+            rail.querySelectorAll('button').forEach((btn) => {
+                const card = document.querySelector(`.proj-card[data-index="${btn.dataset.index}"]`);
+                const title = card?.querySelector('.proj-title')?.textContent?.trim();
+                if (title) btn.innerHTML = `<span>${btn.dataset.index}</span>${title}`;
+            });
+        }
+    }
+
+    function syncLenisLock() {
+        if (!lenis) return;
+        const locked = document.body.classList.contains('modal-open')
+            || document.getElementById('navbarNav')?.classList.contains('show');
+        if (locked) lenis.stop();
+        else lenis.start();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -289,6 +404,7 @@
         prepareWordReveal();
         initHeroCanvas();
         initMarquee();
+        initProjectShowcase();
         startLenis();
         observeReveals();
         bindPageTransitions();
@@ -296,6 +412,7 @@
         playCurtainIn();
         updateWordReveal();
         updateHeroParallax();
+        updateProjectParallax();
 
         if (!lenis) {
             window.addEventListener('scroll', onScrollFrame, { passive: true });
@@ -303,11 +420,14 @@
 
         document.addEventListener('portfolio:lang', refreshAfterLang);
 
-        const modalObserver = new MutationObserver(() => {
-            if (!lenis) return;
-            if (document.body.classList.contains('modal-open')) lenis.stop();
-            else lenis.start();
-        });
-        modalObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        const modal = document.getElementById('projectModal');
+        if (modal) modal.setAttribute('data-lenis-prevent', '');
+        document.querySelector('.project-modal-body')?.setAttribute('data-lenis-prevent', '');
+        document.getElementById('navbarNav')?.setAttribute('data-lenis-prevent', '');
+
+        const lockObserver = new MutationObserver(syncLenisLock);
+        lockObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        const nav = document.getElementById('navbarNav');
+        if (nav) lockObserver.observe(nav, { attributes: true, attributeFilter: ['class'] });
     });
 })();

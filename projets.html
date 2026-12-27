@@ -13,26 +13,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
-    <link rel="stylesheet" href="style.css?v=20261227a">
+    <link rel="stylesheet" href="style.css?v=20261227b">
     <style>
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
+            grid-template-columns: 1fr;
+            gap: 34px;
             align-items: stretch;
         }
 
         .proj-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 28px;
             overflow: hidden;
-            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-            display: flex;
-            flex-direction: column;
+            transition: transform 0.5s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            display: grid;
+            grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 0.85fr);
             position: relative;
             min-width: 0;
-            height: 100%;
+            min-height: 420px;
         }
         .proj-card::before {
             content: '';
@@ -54,14 +54,26 @@
             object-position: top center;
             transition: 0.6s ease;
         }
-        .proj-card:hover .proj-img { transform: scale(1.04); }
+        .proj-card:hover .proj-img { filter: brightness(1.06); }
 
         .proj-img-wrap {
             overflow: hidden;
             position: relative;
-            height: 220px;
+            height: auto;
+            min-height: 420px;
             flex-shrink: 0;
             background: #0a0a10;
+        }
+        .proj-index {
+            position: absolute;
+            left: 18px;
+            bottom: 16px;
+            z-index: 2;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 8px 24px rgba(0,0,0,0.55);
         }
         .proj-shot-label {
             position: absolute;
@@ -92,19 +104,20 @@
         }
 
         .proj-body {
-            padding: 20px 20px 18px;
+            padding: 36px 36px 30px;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             flex: 1;
             min-height: 0;
         }
-        .proj-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+        .proj-title { font-size: clamp(1.35rem, 2.2vw, 2rem); font-weight: 700; color: #fff; margin-bottom: 12px; }
         .proj-desc {
-            font-size: 0.86rem;
+            font-size: 0.95rem;
             color: var(--text-muted);
-            line-height: 1.65;
+            line-height: 1.75;
             display: -webkit-box;
-            -webkit-line-clamp: 4;
+            -webkit-line-clamp: 6;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -129,30 +142,21 @@
             background: rgba(255,255,255,0.03);
         }
 
-        /* Featured: full-width banner, image left / content right */
         .proj-card.featured {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1fr);
-            align-items: stretch;
+            min-height: 520px;
         }
         .proj-card.featured .proj-img-wrap {
-            height: auto;
-            min-height: 380px;
+            min-height: 520px;
         }
-        .proj-card.featured .proj-body {
-            padding: 36px 40px 32px;
-            justify-content: center;
-        }
-        .proj-card.featured .proj-title { font-size: 1.5rem; margin-bottom: 12px; }
         .proj-card.featured .proj-desc {
             -webkit-line-clamp: unset;
             overflow: visible;
-            font-size: 0.95rem;
-            line-height: 1.7;
         }
-        .proj-card.featured .proj-footer { padding-top: 20px; }
-        .proj-card.featured:hover .proj-img { transform: scale(1.03); }
+        .proj-card:nth-child(even) {
+            grid-template-columns: minmax(280px, 0.85fr) minmax(280px, 1.15fr);
+        }
+        .proj-card:nth-child(even) .proj-img-wrap { order: 2; }
+        .proj-card:nth-child(even) .proj-body { order: 1; }
         .proj-mini-shots {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -170,20 +174,23 @@
         }
 
         @media (max-width: 991px) {
-            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .proj-card.featured {
+            .proj-card,
+            .proj-card:nth-child(even) {
                 grid-template-columns: 1fr;
-            }
-            .proj-card.featured .proj-img-wrap {
-                height: 260px;
                 min-height: 0;
             }
-            .proj-card.featured .proj-body { padding: 24px 22px 20px; }
-            .proj-card.featured .proj-title { font-size: 1.2rem; }
+            .proj-card:nth-child(even) .proj-img-wrap,
+            .proj-card:nth-child(even) .proj-body { order: 0; }
+            .proj-card .proj-img-wrap,
+            .proj-card.featured .proj-img-wrap {
+                min-height: 0;
+                height: 260px;
+            }
+            .proj-body { padding: 24px 22px 20px; }
         }
         @media (max-width: 640px) {
-            .project-grid { grid-template-columns: 1fr; }
-            .proj-card.featured .proj-img-wrap { height: 200px; }
+            .proj-card .proj-img-wrap,
+            .proj-card.featured .proj-img-wrap { height: 210px; }
         }
 
         .proj-card { cursor: pointer; }
@@ -652,7 +659,7 @@
     </main>
 
     <!-- MODAL DÉTAIL PROJET -->
-    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden data-lenis-prevent>
         <div class="project-modal-dialog">
             <div class="project-modal-header">
                 <img id="projectModalImg" src="" alt="">
@@ -660,7 +667,7 @@
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <div class="project-modal-body">
+            <div class="project-modal-body" data-lenis-prevent>
                 <h2 class="project-modal-title" id="projectModalTitle"></h2>
                 <span class="project-modal-badge" id="projectModalBadge"></span>
                 <div class="project-modal-tags" id="projectModalTags"></div>
@@ -713,10 +720,11 @@
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script src="translations.js?v=20261124c"></script>
     <script src="i18n.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-    <script src="motion.js?v=20261227a"></script>
-    <script src="shared.js?v=20261227a"></script>
+    <script src="vendor/lenis.min.js"></script>
+    <script src="motion.js?v=20261227b"></script>
+    <script src="shared.js?v=20261227b"></script>
     <script>
+        (function () {
         // Filtre projets
         const filterBtns = document.querySelectorAll('.filter-btn');
         const projCards = document.querySelectorAll('.proj-card');
@@ -747,7 +755,7 @@
             return (window.i18n && window.i18n.getLang()) || localStorage.getItem('portfolio_lang') || 'fr';
         }
 
-        function t(key) {
+        function translateKey(key) {
             const lang = getLang();
             const dict = TRANSLATIONS[lang] || TRANSLATIONS.fr;
             return dict[key] !== undefined ? dict[key] : (TRANSLATIONS.fr[key] || '');
@@ -763,7 +771,7 @@
                 return;
             }
             galleryEl.hidden = false;
-            galleryEl.innerHTML = `<h4>${t('proj.modal_gallery')}</h4><div class="project-modal-thumbs">${images.map((src, i) => `<button type="button" class="proj-thumb${i === 0 ? ' is-active' : ''}" data-src="${src}"><img src="${src}" alt=""></button>`).join('')}</div>`;
+            galleryEl.innerHTML = `<h4>${translateKey('proj.modal_gallery')}</h4><div class="project-modal-thumbs">${images.map((src, i) => `<button type="button" class="proj-thumb${i === 0 ? ' is-active' : ''}" data-src="${src}"><img src="${src}" alt=""></button>`).join('')}</div>`;
             galleryEl.querySelectorAll('.proj-thumb').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.getElementById('projectModalImg').src = btn.dataset.src;
@@ -784,11 +792,11 @@
             const container = document.getElementById('projectModalSections');
             container.innerHTML = '';
             sections.forEach(sec => {
-                const content = t(sec.contentKey);
+                const content = translateKey(sec.contentKey);
                 if (!content) return;
                 const block = document.createElement('div');
                 block.className = 'project-modal-section';
-                block.innerHTML = `<h4>${t(sec.labelKey)}</h4>${sec.isHtml ? content : `<p>${content}</p>`}`;
+                block.innerHTML = `<h4>${translateKey(sec.labelKey)}</h4>${sec.isHtml ? content : `<p>${content}</p>`}`;
                 container.appendChild(block);
             });
         }
@@ -866,6 +874,7 @@
                 if (activeProjectId) buildModalSections(activeProjectId);
             });
         });
+        })();
     </script>
 </body>
 </html>
