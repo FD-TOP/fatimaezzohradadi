@@ -8,7 +8,7 @@ import { buildCvHtml } from './build-cv-html.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const assetsDir = path.join(root, 'assets');
-const photoPath = path.join(root, 'images', '2..jpeg');
+const photoPath = path.join(root, 'images', 'fatima-22.jpg');
 
 function toDataUri(filePath) {
   const ext = path.extname(filePath).slice(1).toLowerCase();

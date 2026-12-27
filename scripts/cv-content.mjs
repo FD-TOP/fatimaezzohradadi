@@ -103,7 +103,7 @@ export const CV_CONTENT = {
       },
       {
         title: 'Serveuse & Caissière',
-        date: 'Oct. 2025 — Présent',
+        date: 'Oct. 2025 — Nov. 2026',
         place: 'ThaiJap — Charleville-Mézières, France',
         bullets: [
           'Accueil, service clientèle, prise de commandes et gestion de caisse',
@@ -302,7 +302,7 @@ export const CV_CONTENT = {
       },
       {
         title: 'Waitress & Cashier',
-        date: 'Oct 2025 — Present',
+        date: 'Oct 2025 — Nov 2026',
         place: 'ThaiJap — Charleville-Mézières, France',
         bullets: [
           'Customer welcome, order taking and cash register management',
@@ -503,7 +503,7 @@ export const CV_CONTENT = {
       },
       {
         title: 'Kellnerin & Kassiererin',
-        date: 'Okt. 2025 — Heute',
+        date: 'Okt. 2025 — Nov. 2026',
         place: 'ThaiJap — Charleville-Mézières, Frankreich',
         bullets: [
           'Kundenempfang, Bestellaufnahme und Kassenverwaltung',
